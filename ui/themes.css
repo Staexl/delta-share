@@ -1,0 +1,274 @@
+/* The four worlds, same palettes and character as Delta Downloader. style.css holds Midnight's values as the
+   defaults; each block below changes what makes its theme its own. Every text colour keeps 4.5:1 or better. */
+
+/* ================================================================ Midnight: ink navy, champagne data */
+:root[data-theme="midnight"] { --sw-1: #0b1d36; --sw-2: #bcd8ff; --sw-3: #f2d9a6; --dock: rgba(7, 20, 38, .72); }
+[data-theme="midnight"] .head h2 { letter-spacing: .015em; }
+[data-theme="midnight"] .rail { border-color: rgba(188, 216, 255, .18); }
+
+/* ================================================================ Caramella: candy pop */
+:root[data-theme="caramella"] {
+  color-scheme: light;
+  --canvas: #ffe2f7;
+  --page: radial-gradient(60% 50% at 12% 0%, #fff3fc, transparent 70%), radial-gradient(50% 40% at 92% 6%, #f3dcff, transparent 70%), #ffe2f7;
+  --text: #351149;
+  --muted: #6c3f80;
+  --faint: #74488a;
+  --line: rgba(53, 17, 73, .16);
+  --line-strong: rgba(53, 17, 73, .36);
+  --accent: #a80f73;
+  --focus: #7a33e6;
+  --good: #086a4e;
+  --warn: #8a4a00;
+  --panel: #fff8fe;
+  --panel-border: 2px solid #351149;
+  --panel-radius: 18px;
+  --panel-shadow: 0 4px 0 #351149, 0 14px 24px rgba(53, 17, 73, .16);
+  --btn-radius: 99px;
+  --btn-bg: #fff;
+  --btn-hover: #ffe9f8;
+  --btn-border: #351149;
+  --btn-border-hover: #351149;
+  --btn-ink: #351149;
+  --btn-weight: 2px;
+  --primary: linear-gradient(180deg, #ff9ee0, #ff55c4);
+  --primary-hover: linear-gradient(180deg, #ffb2e7, #ff6bcc);
+  --primary-border: #351149;
+  --primary-ink: #351149;
+  --disabled-ink: #74488a;
+  --chip: #e9d4ff;
+  --chip-ink: #351149;
+  --chip-border: 2px solid #351149;
+  --chip-radius: 11px;
+  --hover: rgba(224, 24, 154, .08);
+  --track: #e6c5ff;
+  --fill: linear-gradient(90deg, #9c52f6 0%, #9c52f6 55%, #62d9b4 100%);
+  --fill-paused: #d99b52;
+  --bar-height: 9px;
+  --bar-radius: 9px;
+  --bubble: #fff;
+  --bubble-mine: #ffdff4;
+  --bubble-border: 2px solid #351149;
+  --bubble-radius: 15px;
+  --field: #fff;
+  --placeholder: #74488a;
+  --overlay: rgba(255, 226, 247, .93);
+  --card: #fff8fe;
+  --toast: #351149;
+  --toast-ink: #fff8fe;
+  --body-font: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --display: "Arial Rounded MT Bold", "Segoe UI Variable Display", "Segoe UI", sans-serif;
+  --dock: #fff8fe;
+  --dock-border: 2px solid #351149;
+  --qr-border: 2px solid #351149;
+  --qr-shadow: 0 0 0 5px #ff9ee0, 0 0 0 7px #351149, 0 7px 0 7px #351149;
+  --qr-radius: 18px;
+  --hint-border: 2px dashed #b06cc8;
+  --hint-radius: 14px;
+  --halo: #ffdff4;
+  --sw-1: #e0189a; --sw-2: #62d9b4; --sw-3: #ffe36e;
+}
+[data-theme="caramella"] .brand { font-size: 17px; font-weight: 700; }
+[data-theme="caramella"] h2, [data-theme="caramella"] .btn, [data-theme="caramella"] .eyebrow, [data-theme="caramella"] .phone-name { font-family: var(--display); }
+[data-theme="caramella"] h2, [data-theme="caramella"] .phone-name { font-weight: 700; }
+[data-theme="caramella"] .head h2 { font-size: 14.5px; }
+[data-theme="caramella"] .head { border-bottom: 2px solid #351149; background: linear-gradient(180deg, #fff, #ffd9f3); margin-bottom: 8px; min-height: 44px; padding-top: 7px; }
+[data-theme="caramella"] .btn:not(.btn-quiet):not(.act):not(:disabled) { box-shadow: 0 3px 0 #351149, inset 0 2px 0 rgba(255, 255, 255, .65); }
+[data-theme="caramella"] .btn:not(.btn-quiet):not(.act):active { transform: translateY(2px); box-shadow: 0 1px 0 #351149, inset 0 2px 0 rgba(255, 255, 255, .65); }
+[data-theme="caramella"] .btn:disabled { border-color: rgba(53, 17, 73, .35); background: #f6e9fa; }
+[data-theme="caramella"] .head .btn-quiet { border-color: #351149; background: #fff; color: #351149; box-shadow: 0 2px 0 #351149; }
+[data-theme="caramella"] .head .btn-quiet:hover { background: #ffe9f8; }
+[data-theme="caramella"] .pc { background: #fff8fe; border-color: #351149; color: #351149; font-weight: 600; }
+[data-theme="caramella"] .row { border: 2px solid transparent; }
+[data-theme="caramella"] .row:hover { border-color: rgba(53, 17, 73, .2); }
+[data-theme="caramella"] .row:nth-child(3n+2) .kind { background: #b6f2df; }
+[data-theme="caramella"] .row:nth-child(3n) .kind { background: #ffd0ee; }
+[data-theme="caramella"] .bar { border: 1.5px solid #351149; background: #fff; height: 11px; }
+[data-theme="caramella"] .bar i { box-shadow: 1.5px 0 0 #351149; }
+[data-theme="caramella"] .composer .btn-primary:disabled { background: #f6e9fa; }
+[data-theme="caramella"] .composer textarea:disabled { background: #f6e9fa; }
+[data-theme="caramella"] .rail-title { font-size: 18px; }
+[data-theme="caramella"] .address-text { color: #7d2aa0; }
+[data-theme="caramella"] .qr-card { margin-bottom: 9px; }
+@media (max-height: 640px) {
+  [data-theme="caramella"] .qr-card { width: min(212px, 100%); }
+  [data-theme="caramella"] .head { min-height: 36px; padding-top: 3px; padding-bottom: 3px; margin-bottom: 4px; }
+  [data-theme="caramella"] .head .btn-quiet { height: 25px; }
+  [data-theme="caramella"] .row { padding-top: 3px; padding-bottom: 3px; }
+  [data-theme="caramella"] .bar { height: 9px; margin-top: 3px; }
+}
+
+/* ================================================================ Grid: white construction sheet */
+:root[data-theme="grid"] {
+  color-scheme: light;
+  --canvas: #ffffff;
+  --page:
+    linear-gradient(90deg, rgba(31, 75, 255, .17) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(rgba(31, 75, 255, .17) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, rgba(31, 75, 255, .08) 1px, transparent 1px) 0 0 / 8px 8px,
+    linear-gradient(rgba(31, 75, 255, .08) 1px, transparent 1px) 0 0 / 8px 8px,
+    #ffffff;
+  --text: #0b0b0c;
+  --muted: #3c3f46;
+  --faint: #565a63;
+  --line: rgba(11, 11, 12, .14);
+  --line-strong: #0b0b0c;
+  --accent: #1f4bff;
+  --focus: #1f4bff;
+  --good: #0a6e38;
+  --warn: #855600;
+  --panel: #fff;
+  --panel-border: 1px solid #0b0b0c;
+  --panel-radius: 0;
+  --panel-shadow: 6px 6px 0 rgba(11, 11, 12, .07);
+  --btn-radius: 0;
+  --btn-bg: #fff;
+  --btn-hover: #eef2ff;
+  --btn-border: #0b0b0c;
+  --btn-border-hover: #1f4bff;
+  --primary: #0b0b0c;
+  --primary-hover: #2a2b30;
+  --primary-border: #0b0b0c;
+  --primary-ink: #fff;
+  --disabled-ink: #666a73;
+  --chip: #fff;
+  --chip-ink: #0b0b0c;
+  --chip-border: 1px solid #0b0b0c;
+  --chip-radius: 0;
+  --hover: #f2f4ff;
+  --track: repeating-linear-gradient(90deg, rgba(11, 11, 12, .11) 0 6px, transparent 6px 8px);
+  --fill: repeating-linear-gradient(90deg, #0b0b0c 0 6px, transparent 6px 8px);
+  --fill-paused: repeating-linear-gradient(90deg, #a87a30 0 6px, transparent 6px 8px);
+  --bar-height: 7px;
+  --bar-radius: 0;
+  --bubble: #fff;
+  --bubble-mine: #eef2ff;
+  --bubble-border: 1px solid #0b0b0c;
+  --bubble-radius: 0px;
+  --field: #fff;
+  --placeholder: #5d616a;
+  --overlay: rgba(255, 255, 255, .93);
+  --card: #fff;
+  --toast: #0b0b0c;
+  --toast-ink: #fff;
+  --display: "Bahnschrift", "Segoe UI Variable Display", "Segoe UI", sans-serif;
+  --dock: #fff;
+  --dock-border: 1px solid #0b0b0c;
+  --qr-border: 1px solid #0b0b0c;
+  --qr-shadow: 8px 8px 0 #0b0b0c;
+  --qr-radius: 0;
+  --hint-border: 1px dashed #1f4bff;
+  --hint-radius: 0;
+  --halo: #fff;
+  --halo-radius: 0;
+  --sw-1: #0b0b0c; --sw-2: #1f4bff; --sw-3: #ff4a1c;
+}
+[data-theme="grid"] .top { border-bottom: 1px solid #0b0b0c; background: #fff; margin-bottom: var(--gap); }
+[data-theme="grid"] .brand { font: 700 15px/1 var(--display); letter-spacing: .24em; text-transform: uppercase; }
+[data-theme="grid"] .brand::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 3px; background: #ff4a1c; }
+[data-theme="grid"] .mark { color: #0b0b0c; }
+[data-theme="grid"] .mark-core { fill: #ff4a1c; }
+[data-theme="grid"] .dot, [data-theme="grid"] .swatch i { border-radius: 0; }
+[data-theme="grid"] .pc { border-radius: 0; color: #0b0b0c; font-family: var(--display); letter-spacing: .08em; }
+[data-theme="grid"] .head { border-bottom: 1px solid #0b0b0c; margin-bottom: 8px; min-height: 44px; padding-top: 7px; }
+[data-theme="grid"] .head h2 { font: 700 12px/1 var(--display); letter-spacing: .16em; text-transform: uppercase; }
+[data-theme="grid"] .head .btn-quiet { border-color: #0b0b0c; color: #0b0b0c; }
+[data-theme="grid"] .head .btn-quiet:hover { color: #1f4bff; border-color: #1f4bff; background: #eef2ff; }
+[data-theme="grid"] .btn { font-family: var(--display); letter-spacing: .03em; }
+[data-theme="grid"] .btn-primary:disabled { background: #f2f4f8; }
+[data-theme="grid"] .btn:disabled { border-color: rgba(11, 11, 12, .3); background: #f2f4f8; }
+[data-theme="grid"] .row { border-radius: 0; }
+[data-theme="grid"] .row:hover { background: #eef2ff; box-shadow: inset 0 0 0 1px rgba(31, 75, 255, .45); }
+[data-theme="grid"] .kind { font-family: var(--display); position: relative; letter-spacing: .08em; padding-top: 4px; }
+[data-theme="grid"] .kind::before { content: ""; position: absolute; top: 4px; left: 4px; width: 6px; height: 6px; background: #0b0b0c; }
+[data-theme="grid"] .bar { width: round(down, 100%, 8px); }
+[data-theme="grid"] .bar i { width: 0; transition: none; }
+[data-theme="grid"] .composer textarea:disabled { background: #f2f4f8; }
+[data-theme="grid"] .rail-title { font: 700 13px/1.3 var(--display); letter-spacing: .18em; text-transform: uppercase; margin-bottom: 18px; }
+[data-theme="grid"] .eyebrow { font-family: var(--display); letter-spacing: .18em; text-transform: uppercase; font-size: 10.5px; }
+[data-theme="grid"] .phone-name { font-family: var(--display); }
+[data-theme="grid"] .stage-line { font-family: var(--display); letter-spacing: .02em; font-size: 12.5px; }
+[data-theme="grid"] .rail-state:not(.rail-bridge) {
+  background:
+    linear-gradient(90deg, rgba(31, 75, 255, .1) 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(rgba(31, 75, 255, .1) 1px, transparent 1px) 0 0 / 16px 16px;
+}
+[data-theme="grid"] .rail-text, [data-theme="grid"] .address-text, [data-theme="grid"] .rail-foot { background: #fff; }
+@media (max-height: 640px) {
+  [data-theme="grid"] .top { margin-bottom: 10px; height: 50px; }
+  [data-theme="grid"] .rail-title { margin-bottom: 14px; }
+}
+
+/* ================================================================ Ocean Drive: neon art deco at dusk */
+:root[data-theme="ocean"] {
+  --canvas: #18111d;
+  --page: radial-gradient(70% 55% at 100% -10%, rgba(255, 95, 168, .17), transparent 70%), radial-gradient(60% 50% at 0% 110%, rgba(94, 242, 228, .1), transparent 70%), #18111d;
+  --text: #fbeef6;
+  --muted: #cfb8cc;
+  --faint: #b39db1;
+  --line: rgba(255, 214, 240, .12);
+  --line-strong: rgba(255, 214, 240, .3);
+  --accent: #5ef2e4;
+  --focus: #5ef2e4;
+  --good: #7ff0b2;
+  --warn: #ffc46b;
+  --panel: linear-gradient(180deg, #271b33, #20172a 120px), #20172a;
+  --panel-border: 1px solid rgba(255, 214, 240, .15);
+  --panel-radius: 12px;
+  --panel-shadow: 0 14px 34px rgba(8, 2, 12, .5), 0 1px 0 rgba(255, 214, 240, .06) inset;
+  --btn-radius: 8px;
+  --btn-bg: rgba(255, 214, 240, .05);
+  --btn-hover: rgba(94, 242, 228, .1);
+  --btn-border: rgba(255, 214, 240, .3);
+  --btn-border-hover: #5ef2e4;
+  --primary: #ff5fa8;
+  --primary-hover: #ff7bb8;
+  --primary-border: #ff5fa8;
+  --primary-ink: #2a0619;
+  --disabled-ink: #a58ca4;
+  --chip: #2d2038;
+  --chip-ink: #5ef2e4;
+  --chip-border: 1px solid rgba(94, 242, 228, .32);
+  --chip-radius: 4px;
+  --hover: rgba(255, 214, 240, .06);
+  --track: rgba(255, 214, 240, .12);
+  --fill: linear-gradient(90deg, #ff5fa8, #5ef2e4);
+  --fill-paused: #c9a35f;
+  --bar-height: 4px;
+  --bubble: #2d2038;
+  --bubble-mine: rgba(94, 242, 228, .12);
+  --bubble-border: 1px solid rgba(255, 214, 240, .14);
+  --field: rgba(10, 4, 14, .5);
+  --placeholder: #a990a8;
+  --overlay: rgba(18, 11, 23, .9);
+  --card: #20172a;
+  --toast: #2a1f36;
+  --toast-ink: #fbeef6;
+  --display: "Bahnschrift", "Segoe UI Variable Display", "Segoe UI", sans-serif;
+  --dock: #1d1426;
+  --dock-border: 1px solid rgba(255, 95, 168, .55);
+  --qr-shadow: 0 0 0 2px #ff5fa8, 0 0 18px 3px rgba(255, 95, 168, .5), 0 0 0 9px #20172a, 0 0 0 10px rgba(94, 242, 228, .75);
+  --qr-radius: 10px;
+  --hint-border: 1px dashed rgba(94, 242, 228, .42);
+  --halo: radial-gradient(circle, rgba(94, 242, 228, .14), rgba(94, 242, 228, .02) 70%);
+  --sw-1: #ff5fa8; --sw-2: #5ef2e4; --sw-3: #ffc46b;
+}
+[data-theme="ocean"] .brand { font: 600 17px/1 var(--display); font-stretch: 75%; letter-spacing: .22em; text-transform: uppercase; }
+[data-theme="ocean"] .mark { color: #ff5fa8; filter: drop-shadow(0 0 5px rgba(255, 95, 168, .7)); }
+[data-theme="ocean"] .mark-core { fill: #5ef2e4; }
+[data-theme="ocean"] .pc { font-family: var(--display); letter-spacing: .1em; }
+[data-theme="ocean"] .head h2 { font: 400 15px/1 var(--display); font-stretch: 87.5%; letter-spacing: .16em; text-transform: uppercase; position: relative; padding-bottom: 6px; }
+[data-theme="ocean"] .head h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 34px; height: 2px; border-radius: 2px; background: #5ef2e4; box-shadow: 0 0 8px rgba(94, 242, 228, .8); }
+[data-theme="ocean"] .files:first-child h2::after { background: #ff5fa8; box-shadow: 0 0 8px rgba(255, 95, 168, .8); }
+[data-theme="ocean"] .rail-title { font: 400 18px/1.3 var(--display); font-stretch: 87.5%; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 18px; }
+[data-theme="ocean"] .phone-name { font-family: var(--display); font-weight: 400; letter-spacing: .04em; }
+[data-theme="ocean"] .eyebrow { font-family: var(--display); letter-spacing: .2em; text-transform: uppercase; font-size: 10.5px; }
+[data-theme="ocean"] .btn-primary:not(:disabled):hover { box-shadow: 0 4px 18px rgba(255, 95, 168, .35); }
+[data-theme="ocean"] .row:hover { background: rgba(94, 242, 228, .07); box-shadow: inset 0 0 0 1px rgba(94, 242, 228, .24); }
+[data-theme="ocean"] .bar { overflow: visible; }
+[data-theme="ocean"] .bar i { box-shadow: 0 0 9px rgba(255, 95, 168, .45), 0 0 12px rgba(94, 242, 228, .3); }
+[data-theme="ocean"] .row[data-tone="warn"] .bar i { box-shadow: none; }
+[data-theme="ocean"] .drop-title { text-shadow: 0 0 18px rgba(255, 196, 107, .45); }
+@media (max-height: 640px) {
+  [data-theme="ocean"] .rail-title { margin-bottom: 14px; }
+}

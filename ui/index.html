@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" data-theme="midnight">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delta Share</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="themes.css">
+<script src="theme.js"></script>
+<script src="qr.js" defer></script>
+<script src="bridge.js" defer></script>
+<script src="scene-midnight.js" defer></script>
+<script src="scene-caramella.js" defer></script>
+<script src="scene-grid.js" defer></script>
+<script src="scene-ocean.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body data-phase="starting">
+
+<header class="top">
+  <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+    <path class="mark-line" d="M12 2.8 22.2 21H1.8z"/>
+    <path class="mark-core" d="M12 10.4 16.4 18H7.6z"/>
+  </svg>
+  <h1 class="brand">Delta Share</h1>
+  <p class="status" role="status"><span class="dot" aria-hidden="true"></span><span id="statusText">Starting</span></p>
+  <p id="pcName" class="pc" dir="auto" hidden></p>
+  <button id="themeButton" class="btn theme-button" type="button">
+    <span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span id="themeName">Midnight</span>
+  </button>
+</header>
+
+<main id="main" class="main" hidden>
+  <aside class="rail panel" aria-label="Phone">
+    <div id="railQr" class="rail-state">
+      <h2 class="rail-title">Connect your phone</h2>
+      <div class="qr-card"><svg id="qr" role="img" aria-label="QR code with the address of this PC"></svg></div>
+      <p class="rail-text">Scan with your phone&rsquo;s camera.<br>Both on the same Wi-Fi, nothing to install.</p>
+      <div class="address">
+        <p id="address" class="address-text"></p>
+        <button id="copyAddress" class="btn btn-quiet" type="button">Copy address</button>
+      </div>
+      <p class="rail-foot">Not encrypted: use networks you trust.</p>
+    </div>
+
+    <div id="railAsk" class="rail-state" hidden>
+      <canvas id="askArt" class="portrait" aria-hidden="true"></canvas>
+      <h2 class="rail-title">Allow this phone?</h2>
+      <p id="askName" class="phone-name" dir="auto"></p>
+      <p class="rail-text">Nothing moves until you allow it.<br>Allow only a phone you know.</p>
+      <div class="stack">
+        <button id="allow" class="btn btn-primary" type="button">Allow</button>
+        <button id="deny" class="btn" type="button">Not this one</button>
+      </div>
+    </div>
+
+    <div id="railPhone" class="rail-state rail-bridge" hidden>
+      <div class="stage">
+        <canvas id="bridge" role="img" aria-label="Files travelling between this PC, at the top, and the phone, below"></canvas>
+      </div>
+      <div class="dock">
+        <p id="stageLine" class="stage-line"></p>
+        <div class="dock-row">
+          <div class="who">
+            <p class="eyebrow">Connected</p>
+            <p id="phoneName" class="phone-name" dir="auto"></p>
+          </div>
+          <button id="disconnect" class="btn" type="button">Disconnect</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="work">
+    <section class="panel files" aria-labelledby="receivedTitle">
+      <div class="head">
+        <h2 id="receivedTitle">From the phone</h2>
+        <button id="openFolder" class="btn btn-quiet" type="button">Open folder</button>
+      </div>
+      <div class="scroll">
+        <ul id="received" class="list"></ul>
+        <div id="receivedEmpty" class="empty">
+          <p>Files sent by the phone land in</p>
+          <p class="empty-strong">Downloads &rsaquo; Delta Share</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel files" aria-labelledby="offeredTitle">
+      <div class="head">
+        <h2 id="offeredTitle">To the phone</h2>
+        <button id="addFiles" class="btn btn-quiet" type="button">Add files</button>
+      </div>
+      <div class="scroll">
+        <ul id="offered" class="list"></ul>
+        <div id="offeredEmpty" class="empty drop-hint">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5V15M7 10.5l5 5 5-5M4.5 17v1a2.5 2.5 0 0 0 2.5 2.5h10a2.5 2.5 0 0 0 2.5-2.5v-1"/></svg>
+          <p class="empty-strong">Drop files here</p>
+          <p>The phone can save only what you add.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel chat" aria-labelledby="chatTitle">
+      <div class="head">
+        <h2 id="chatTitle">Text and links</h2>
+      </div>
+      <div id="chatScroll" class="scroll">
+        <ol id="messages" class="messages"></ol>
+        <div id="messagesEmpty" class="empty"><p>A note or a link, either way.</p></div>
+      </div>
+      <form id="composer" class="composer">
+        <textarea id="draft" rows="1" dir="auto" aria-label="Message to the phone" placeholder="Text or link for the phone"></textarea>
+        <button id="send" class="btn btn-primary" type="submit">Send</button>
+      </form>
+    </section>
+  </div>
+</main>
+
+<section id="offline" class="offline" hidden>
+  <div class="offline-card panel">
+    <div class="halo" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0 1 19 0M5.8 12.6a9.2 9.2 0 0 1 12.4 0M9.1 16.1a4.4 4.4 0 0 1 5.8 0"/><circle cx="12" cy="19.4" r=".6"/></svg>
+    </div>
+    <h2 id="offlineTitle">Connect this PC to Wi-Fi</h2>
+    <p id="offlineText">Your phone needs to reach this PC over a local network. A phone&rsquo;s own hotspot works too.</p>
+    <button id="retry" class="btn btn-primary" type="button">Try again</button>
+  </div>
+</section>
+
+<div id="drop" class="drop" aria-hidden="true">
+  <div class="drop-card">
+    <p class="drop-title">Drop to offer to your phone</p>
+    <p>Folders are not supported yet.</p>
+  </div>
+</div>
+
+<p id="toast" class="toast" role="alert"></p>
+
+</body>
+</html>

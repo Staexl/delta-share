@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" data-theme="midnight">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#071426">
+<meta name="format-detection" content="telephone=no">
+<title>Delta Share</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body data-phase="connecting">
+
+<noscript><p class="noscript">Delta Share needs JavaScript. Turn it on and reload this page.</p></noscript>
+
+<main id="stage" class="stage" aria-live="polite">
+  <div class="stage-body">
+    <svg id="stageMark" class="mark mark-big" viewBox="0 0 24 24" aria-hidden="true">
+      <path class="mark-track" d="M12 2.8 22.2 21H1.8z"/>
+      <path class="mark-line" d="M12 2.8 22.2 21H1.8z" pathLength="1"/>
+      <path class="mark-core" d="M12 10.4 16.4 18H7.6z"/>
+    </svg>
+    <h1 id="stageTitle">Connecting</h1>
+    <p id="stageText" class="stage-text">Looking for your PC on this network.</p>
+    <p id="stagePc" class="chip" dir="auto" hidden></p>
+    <button id="stageButton" class="btn btn-primary" type="button" hidden></button>
+  </div>
+  <p class="stage-foot">Delta Share &middot; files stay on your network</p>
+</main>
+
+<div id="app" class="app" hidden>
+  <header class="top">
+    <svg class="mark mark-small" viewBox="0 0 24 24" aria-hidden="true">
+      <path class="mark-line" d="M12 2.8 22.2 21H1.8z"/>
+      <path class="mark-core" d="M12 10.4 16.4 18H7.6z"/>
+    </svg>
+    <div class="top-text">
+      <p class="brand">Delta Share</p>
+      <p class="status" role="status"><span class="dot" aria-hidden="true"></span><span id="statusText" class="status-text">Connected</span></p>
+    </div>
+  </header>
+
+  <div id="lost" class="lost" role="alert">
+    <div class="lost-clip">
+      <div class="lost-card">
+        <p class="lost-title">Connection lost</p>
+        <p class="lost-text">Retrying. Sending resumes by itself. Stay on the same Wi-Fi.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- a picture of what the lists below already say, so screen readers skip it -->
+  <div id="bridge" class="bridge" aria-hidden="true">
+    <div class="bridge-clip">
+      <div class="bridge-card">
+        <canvas id="bridgeCanvas"></canvas>
+        <p class="bridge-foot">
+          <b id="bridgeTag" class="bridge-tag"></b>
+          <span id="bridgeName" class="bridge-name" dir="auto"></span>
+          <span id="bridgeMore" class="bridge-more" hidden></span>
+          <span id="bridgePct" class="bridge-pct"></span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="views">
+    <section id="view-send" class="view" role="tabpanel" aria-labelledby="tab-send">
+      <h1 class="view-title">Send to PC</h1>
+      <p class="view-sub">Saved in the PC&rsquo;s Downloads, in the Delta Share folder.</p>
+      <div class="picks">
+        <button id="pickPhotos" class="pick pick-main" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="8.6" cy="10" r="1.7"/><path d="m4 17.5 5-4.6 3.6 3.2 3.4-3.4 4.6 4.4"/></svg>
+          <span class="pick-label">Photos</span>
+          <span class="pick-hint">and videos</span>
+        </button>
+        <button id="pickFiles" class="pick" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h7L19 8.5V19a2 2 0 0 1-2 2H6.5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M13.5 3v5.5H19"/></svg>
+          <span class="pick-label">Files</span>
+          <span class="pick-hint">any kind</span>
+        </button>
+      </div>
+      <p id="keepOn" class="note" hidden>Keep the screen on while sending. If it locks, sending picks up where it stopped.</p>
+      <div id="queueHead" class="list-head" hidden>
+        <h2 id="queueTitle">Sending</h2>
+        <button id="clearDone" class="link-btn" type="button" hidden>Clear finished</button>
+      </div>
+      <ul id="uploads" class="list"></ul>
+      <p id="uploadsEmpty" class="empty">Nothing sent yet. What you pick appears here with its progress.</p>
+    </section>
+
+    <section id="view-from" class="view" role="tabpanel" aria-labelledby="tab-from" hidden>
+      <h1 class="view-title">From PC</h1>
+      <p class="view-sub">Files added on the PC. Tap Save to keep a copy.</p>
+      <ul id="offers" class="list"></ul>
+      <p id="offersEmpty" class="empty">No files yet. Drag a file onto Delta Share on your PC and it shows up here.</p>
+      <p id="iosHint" class="note" hidden>Saved files go to the Files app, in Downloads.</p>
+    </section>
+
+    <section id="view-text" class="view" role="tabpanel" aria-labelledby="tab-text" hidden>
+      <h1 class="view-title">Text and links</h1>
+      <p class="view-sub">Send a note or a link either way.</p>
+      <ol id="messages" class="messages"></ol>
+      <p id="messagesEmpty" class="empty">No messages yet. Write one below.</p>
+    </section>
+  </div>
+
+  <div id="composer" class="composer" hidden>
+    <label class="sr-only" for="draft">Message to PC</label>
+    <textarea id="draft" rows="1" dir="auto" placeholder="Text or link for the PC"></textarea>
+    <button id="send" class="send" type="button" aria-label="Send to PC" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5.5M6 11l6-6 6 6"/></svg>
+    </button>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button id="tab-send" class="tab" role="tab" type="button" aria-selected="true" aria-controls="view-send" data-view="send">
+      <span class="tab-progress" aria-hidden="true"><span id="tabFill"></span></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4M7 8.5 12 3.5l5 5M4.5 14.5V18a2.5 2.5 0 0 0 2.5 2.5h10a2.5 2.5 0 0 0 2.5-2.5v-3.5"/></svg>
+      <span>Send</span>
+    </button>
+    <button id="tab-from" class="tab" role="tab" type="button" aria-selected="false" aria-controls="view-from" data-view="from">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5V15M7 10.5l5 5 5-5M4.5 14.5V18a2.5 2.5 0 0 0 2.5 2.5h10a2.5 2.5 0 0 0 2.5-2.5v-3.5"/></svg>
+      <span>From PC</span>
+      <b id="badge-from" class="badge-count" hidden></b>
+    </button>
+    <button id="tab-text" class="tab" role="tab" type="button" aria-selected="false" aria-controls="view-text" data-view="text">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 4.5h13a2.5 2.5 0 0 1 2.5 2.5v8a2.5 2.5 0 0 1-2.5 2.5H11L6 21v-3.5h-.5A2.5 2.5 0 0 1 3 15V7a2.5 2.5 0 0 1 2.5-2.5zM7.5 9.5h9M7.5 13h6"/></svg>
+      <span>Text</span>
+      <b id="badge-text" class="badge-count" hidden></b>
+    </button>
+  </nav>
+</div>
+
+<button id="toast" class="toast" type="button" aria-live="polite" tabindex="-1"></button>
+
+<input id="photoInput" class="sr-only" type="file" accept="image/*,video/*" multiple tabindex="-1" aria-hidden="true">
+<input id="fileInput" class="sr-only" type="file" multiple tabindex="-1" aria-hidden="true">
+</body>
+</html>

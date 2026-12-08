@@ -1,0 +1,9 @@
+build/
+tests/runs/
+__pycache__/
+*.pyc
+# internal working notes
+docs/HANDOFF.md
+docs/PLAN.md
+docs/CONTRACT.md
+docs/THEMES.md
